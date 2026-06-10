@@ -1,4 +1,5 @@
 import 'package:api_login_task_1/constant/api_constant.dart';
+import 'package:api_login_task_1/model/user_model.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -49,7 +50,7 @@ class ApiService {
     }
   }
 
-  Future<Map<String, dynamic>?> getUserMe() async {
+  Future<UserModel?> getUserMe() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('access_token');
@@ -67,7 +68,7 @@ class ApiService {
         ),
       );
 
-      return response.data;
+      return UserModel.fromJson(response.data);
     } catch (e) {
       print('User Me Error: $e');
       return null;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../model/user_model.dart';
 import '../services/api_service.dart';
 
 class AuthController extends ChangeNotifier {
@@ -6,7 +7,7 @@ class AuthController extends ChangeNotifier {
 
   bool isLoading = false;
   String? errorMessage;
-  Map<String, dynamic>? userData;
+  UserModel? userData;
 
   Future<bool> loginUser(String email, String password) async {
     isLoading = true;

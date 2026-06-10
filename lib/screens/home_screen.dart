@@ -23,6 +23,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> logout() async {
     await context.read<AuthController>().logoutUser();
 
+    if (!mounted) return;
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -55,11 +57,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Name: ${userData['full_name']}'),
+                      Text('Name: ${userData.fullName}'),
                       const SizedBox(height: 10),
-                      Text('Email: ${userData['email']}'),
+                      Text('Email: ${userData.email}'),
                       const SizedBox(height: 10),
-                      Text('ID: ${userData['id']}'),
+                      Text('ID: ${userData.id}'),
                     ],
                   ),
                 ),
